@@ -1,692 +1,390 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d08">
-<title>BME | ARMY COMMAND SYSTEM</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-
+<title>BME | ARMY COMMAND</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
- --bg:#080d08;
- --panel:#101810;
- --panel2:#151f15;
- --olive:#8ba66b;
- --bright:#c6e99b;
- --text:#e8eee2;
- --muted:#84917e;
- --border:rgba(166,195,132,.15);
- --red:#c85a50;
+--bg:#080d08;
+--panel:#101810;
+--olive:#899c65;
+--bright:#c5dc9a;
+--white:#f1f3ed;
+--muted:#899486;
+--line:rgba(190,210,160,.13);
 }
-*{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:'Cairo',sans-serif;min-height:100vh;
- overflow-x:hidden;
-}
-body:before{
- content:"";position:fixed;inset:0;pointer-events:none;
- background:
- radial-gradient(ellipse at 80% 10%,rgba(105,145,75,.12),transparent 45%),
- radial-gradient(ellipse at 10% 80%,rgba(77,110,60,.09),transparent 40%);
- z-index:-2;
-}
-body:after{
- content:"";position:fixed;inset:0;pointer-events:none;
- background:linear-gradient(115deg,transparent 35%,rgba(174,210,130,.035) 50%,transparent 65%);
- animation:scan 9s linear infinite;z-index:-1;
-}
-@keyframes scan{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
-button,input,textarea{font:inherit}
-button{cursor:pointer}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:Cairo,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 15% 10%,#526b301c,transparent 45%),radial-gradient(ellipse at 85% 70%,#6a774018,transparent 40%)}
+button{font-family:inherit;cursor:pointer}
 a{color:inherit;text-decoration:none}
-.topbar{
- height:68px;position:sticky;top:0;z-index:10;
- display:flex;align-items:center;justify-content:space-between;
- padding:0 22px;background:rgba(8,13,8,.94);
- border-bottom:1px solid var(--border);backdrop-filter:blur(15px);
+#loader{position:fixed;inset:0;background:#080d08;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;transition:.8s}
+#loader.hide{opacity:0;visibility:hidden}
+.loader-mark{width:76px;height:76px;border:1px solid var(--olive);display:grid;place-items:center;transform:rotate(45deg);animation:pulse 1.5s infinite}
+.loader-mark span{transform:rotate(-45deg);font-size:27px}
+.loader-line{width:170px;height:2px;background:#283326;overflow:hidden}
+.loader-line:after{content:"";display:block;width:40%;height:100%;background:var(--bright);animation:loading 1.3s infinite}
+@keyframes loading{from{transform:translateX(250%)}to{transform:translateX(-250%)}}
+@keyframes pulse{50%{box-shadow:0 0 30px #a6c87844}}
+.topbar{position:fixed;top:0;left:0;right:0;height:72px;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:#080d08d9;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:13px}
+.brand-icon{width:42px;height:42px;border:1px solid var(--olive);display:grid;place-items:center;color:var(--bright);clip-path:polygon(50% 0,92% 15%,92% 70%,50% 100%,8% 70%,8% 15%);background:#8da36a14;font-size:19px}
+.brand-name{font-size:13px;font-weight:900;letter-spacing:1.5px}
+.brand-name small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px}
+.status{font-size:10px;color:var(--bright)}
+.status i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#9dc979;margin-left:7px;box-shadow:0 0 10px #9dc979}
+.menu-btn{border:1px solid var(--line);background:#ffffff08;color:white;padding:8px 13px;display:none}
+.sidebar{position:fixed;right:0;top:72px;bottom:0;width:245px;background:#0b110b;border-left:1px solid var(--line);padding:28px 18px;z-index:90;overflow-y:auto}
+.side-label{font-size:10px;color:#687663;margin:8px 12px 17px}
+.nav-link{display:flex;align-items:center;gap:13px;padding:12px 14px;border:1px solid transparent;border-radius:5px;color:#aab3a4;font-size:12px;margin-bottom:5px;transition:.3s}
+.nav-link:hover,.nav-link.active{background:#9bb47a13;color:var(--bright);border-color:#9bb47a30;transform:translateX(-3px)}
+.nav-link span{font-size:17px;width:22px;text-align:center}
+.side-bottom{margin-top:35px;padding:18px 12px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:2}
+main{margin-right:245px;padding-top:72px}
+section{padding:85px 6%;scroll-margin-top:70px}
+.section-head{margin-bottom:32px}
+.eyebrow{color:var(--bright);font-size:10px;letter-spacing:3px}
+.section-title{font-size:29px;font-weight:900;margin:8px 0}
+.section-desc{font-size:12px;color:var(--muted);line-height:2}
+.hero{min-height:620px;position:relative;overflow:hidden;display:flex;align-items:center;padding:75px 7%}
+.hero-bg{position:absolute;inset:0;background-image:linear-gradient(90deg,#080d08b9,#080d08e8 75%),url("https://images.unsplash.com/photo-1519074069444-1ba4fff66d16?auto=format&fit=crop&w=1800&q=85");background-size:cover;background-position:center;animation:heroZoom 22s ease-in-out infinite alternate}
+@keyframes heroZoom{to{transform:scale(1.09)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg),transparent 30%,transparent 75%,var(--bg));pointer-events:none}
+.hero-content{position:relative;z-index:2;max-width:650px}
+.hero-tag{display:inline-flex;align-items:center;gap:9px;border:1px solid #a9c77b55;padding:8px 14px;color:var(--bright);font-size:10px;letter-spacing:2px;background:#8ba66b13}
+.hero h1{font-size:clamp(36px,6vw,67px);font-weight:900;line-height:1.25;margin:27px 0 15px}
+.hero h1 em{font-style:normal;color:var(--bright)}
+.hero p{color:#c0c8ba;font-size:13px;line-height:2.2;max-width:480px}
+.hero-actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{border:1px solid var(--olive);padding:12px 23px;font-size:11px;font-weight:800;transition:.3s}
+.btn-primary{background:var(--olive);color:#10160d}
+.btn-outline{background:#ffffff08;color:white;border-color:#ffffff38}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 30px #9bb47a20}
+.hero-footer{position:absolute;bottom:30px;right:7%;left:7%;z-index:3;display:flex;justify-content:space-between;color:#a2ad9a;font-size:9px;letter-spacing:2px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:#101710}
+.stat{padding:23px;text-align:center;border-left:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat strong{display:block;font-size:26px;color:var(--bright)}
+.stat small{font-size:10px;color:var(--muted)}
+.command{background:linear-gradient(110deg,#151f16,#0d140e);border:1px solid var(--line);padding:28px;display:flex;justify-content:space-between;align-items:center;gap:20px;position:relative;overflow:hidden}
+.command h3{font-size:19px}
+.command p{font-size:11px;color:var(--muted);margin-top:5px}
+.command .commander{color:var(--bright);font-size:14px;font-weight:800}
+.rank-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.rank{background:linear-gradient(145deg,#172118,#0d140e);border:1px solid var(--line);padding:20px 14px;transition:.3s;position:relative;overflow:hidden}
+.rank:before{content:"";position:absolute;top:0;right:0;width:3px;height:0;background:var(--bright);transition:.4s}
+.rank:hover{transform:translateY(-5px);border-color:#9bb47a55}
+.rank:hover:before{height:100%}
+.rank-number{font-size:10px;color:#81916e;letter-spacing:2px}
+.rank h3{font-size:15px;margin-top:10px}
+.rank small{font-size:9px;color:var(--muted)}
+.law-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.law{display:flex;gap:15px;padding:20px;background:#111911;border:1px solid var(--line)}
+.law-num{color:var(--bright);font-size:20px;font-weight:900}
+.law h3{font-size:13px;margin-bottom:5px}
+.law p{font-size:11px;color:var(--muted);line-height:2}
+.photo-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px}
+.photo{height:230px;position:relative;overflow:hidden;background:#182018}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s;opacity:.8}
+.photo:hover img{transform:scale(1.09);opacity:1}
+.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080d08c9,transparent 70%)}
+.photo span{position:absolute;bottom:17px;right:17px;z-index:2;font-size:11px;font-weight:800}
+.micro-list{display:grid;gap:12px}
+.micro{background:#111911;border:1px solid var(--line);border-right:3px solid var(--olive);padding:20px;transition:.3s}
+.micro:hover{background:#172117;border-color:#9bb47a55}
+.micro-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.micro h3{font-size:13px;color:var(--bright)}
+.micro p{font-size:12px;line-height:2.1;color:#bdc6b8;margin-top:12px}
+.copy{background:#879b65;color:#10160d;border:0;padding:7px 14px;font-size:10px;font-weight:900;border-radius:3px;white-space:nowrap}
+.copy:hover{background:#c5dc9a}
+footer{border-top:1px solid var(--line);padding:35px 6%;text-align:center;color:var(--muted);font-size:10px;line-height:2}
+footer strong{color:var(--bright)}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .8s,transform .8s}
+.reveal.show{opacity:1;transform:translateY(0)}
+.scan{position:fixed;top:0;right:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,#b9dc89,transparent);opacity:.4;z-index:101;pointer-events:none;animation:scan 9s linear infinite}
+@keyframes scan{from{top:-2px}to{top:100vh}}
+@media(max-width:950px){
+.sidebar{transform:translateX(100%);transition:.35s}
+.sidebar.open{transform:translateX(0)}
+main{margin-right:0}
+.menu-btn{display:block}
+.rank-grid{grid-template-columns:repeat(3,1fr)}
 }
-.brand{display:flex;align-items:center;gap:12px}
-.logo{
- width:40px;height:40px;border:1px solid var(--olive);
- display:grid;place-items:center;color:var(--bright);
- font-family:Rajdhani;font-weight:700;font-size:20px;
- background:rgba(139,166,107,.1);
-}
-.brand strong{display:block;font-family:Rajdhani;font-size:18px;letter-spacing:1px}
-.brand small{font-size:9px;color:var(--muted);letter-spacing:2px}
-.status{font-size:11px;color:var(--bright)}
-.status i{display:inline-block;width:7px;height:7px;background:#8bc77a;border-radius:50%;margin-left:6px;box-shadow:0 0 10px #8bc77a}
-.layout{display:flex;min-height:calc(100vh - 68px)}
-.sidebar{
- width:245px;flex-shrink:0;padding:22px 14px;
- background:rgba(13,20,13,.85);border-left:1px solid var(--border);
-}
-.side-title{font-size:10px;color:var(--muted);padding:8px 12px;letter-spacing:2px}
-.nav-btn{
- width:100%;border:1px solid transparent;background:transparent;
- color:#aab5a2;text-align:right;padding:12px;
- border-radius:5px;margin:3px 0;font-size:13px;
- transition:.2s;display:flex;align-items:center;gap:12px;
-}
-.nav-btn:hover,.nav-btn.active{
- background:rgba(139,166,107,.12);border-color:var(--border);
- color:var(--bright);
-}
-.nav-btn span:first-child{width:22px;text-align:center;font-size:16px}
-.sidebar-bottom{margin-top:35px;border-top:1px solid var(--border);padding:15px 10px;color:var(--muted);font-size:10px;line-height:2}
-main{flex:1;min-width:0;padding:30px;max-width:1500px;margin:auto;width:100%}
-.mobile-menu{display:none}
-.hero{
- position:relative;overflow:hidden;padding:36px;
- border:1px solid var(--border);
- background:linear-gradient(110deg,#172417,#0c130c 65%);
- margin-bottom:25px;min-height:220px;
-}
-.hero:after{
- content:"BME";position:absolute;left:20px;top:0;
- font:900 140px Rajdhani;color:rgba(180,210,140,.035);
-}
-.eyebrow{color:var(--bright);font:600 12px Rajdhani;letter-spacing:3px}
-.hero h1{font-size:clamp(25px,4vw,42px);margin:12px 0 5px;font-weight:900}
-.hero p{color:var(--muted);font-size:13px;max-width:550px;line-height:2}
-.hero-tag{display:inline-block;border:1px solid var(--border);padding:6px 12px;color:var(--bright);font-size:10px;margin-top:10px}
-.section{display:none;animation:appear .3s ease}
-.section.active{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:25px 0 17px}
-.section-head h2{font-size:20px;margin:0}
-.section-head p{color:var(--muted);font-size:11px;margin:3px 0}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.card{
- background:linear-gradient(145deg,#141e14,#0e160e);
- border:1px solid var(--border);padding:19px;border-radius:5px;
-}
-.stat-label{font-size:11px;color:var(--muted)}
-.stat-value{font:700 34px Rajdhani;color:var(--bright);margin-top:8px}
-.card h3{font-size:14px;margin:0 0 8px}
-.card p{font-size:12px;color:var(--muted);line-height:1.9;margin:0}
-.card-icon{font-size:22px;margin-bottom:12px}
-.panel{
- background:var(--panel);border:1px solid var(--border);
- padding:20px;margin-top:15px;border-radius:5px;
-}
-.panel h3{font-size:14px;margin:0 0 15px}
-.item{
- padding:14px;border:1px solid var(--border);
- background:rgba(255,255,255,.015);margin:8px 0;
- display:flex;justify-content:space-between;align-items:center;gap:12px;
-}
-.item strong{font-size:13px}
-.item small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
-.tag{font-size:10px;color:var(--bright);border:1px solid var(--border);padding:4px 9px;white-space:nowrap}
-.btn{
- background:var(--olive);color:#10160c;border:0;padding:10px 17px;
- font-weight:800;font-size:12px;border-radius:3px;
-}
-.btn:hover{background:var(--bright)}
-.btn.secondary{background:transparent;border:1px solid var(--border);color:var(--text)}
-.btn.danger{background:transparent;color:#e88b80;border:1px solid rgba(200,90,80,.3)}
-.search{
- width:100%;padding:12px;background:#0a100a;
- border:1px solid var(--border);color:white;outline:none;
- margin:10px 0 15px;border-radius:3px;
-}
-.search:focus,input:focus,textarea:focus{border-color:var(--olive)}
-textarea,.field{
- width:100%;padding:12px;background:#0a100a;
- border:1px solid var(--border);color:white;outline:none;
- margin:7px 0 12px;border-radius:3px;
-}
-label{font-size:11px;color:var(--muted)}
-.form-actions{display:flex;gap:8px;flex-wrap:wrap}
-.rank-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.rank{
- background:#111a11;border:1px solid var(--border);
- padding:16px;text-align:center;
-}
-.rank b{font:700 25px Rajdhani;color:var(--bright)}
-.rank small{display:block;color:var(--muted);font-size:10px}
-footer{
- text-align:center;border-top:1px solid var(--border);
- margin-top:45px;padding:22px;color:var(--muted);
- font:11px Rajdhani;letter-spacing:2px;
-}
-#login{
- position:fixed;inset:0;z-index:50;background:#070b07;
- display:flex;align-items:center;justify-content:center;padding:20px;
-}
-.login-box{
- width:100%;max-width:420px;background:#101810;
- border:1px solid rgba(166,195,132,.3);padding:35px;text-align:center;
- box-shadow:0 20px 80px #000;
-}
-.login-logo{font:800 42px Rajdhani;color:var(--bright);letter-spacing:5px}
-.login-box h2{font-size:19px;margin:8px}
-.login-box p{font-size:11px;color:var(--muted);line-height:2}
-.login-box input{text-align:center}
-.login-box .btn{width:100%;margin-top:10px}
-.error{color:#e88b80;font-size:11px;min-height:20px}
-.hidden{display:none!important}
-.toast{
- position:fixed;bottom:20px;left:20px;background:#1a2919;
- border:1px solid var(--border);padding:12px 18px;
- color:var(--bright);font-size:12px;z-index:100;
-}
-@media(max-width:850px){
- .sidebar{position:fixed;right:-260px;top:68px;bottom:0;z-index:20;transition:.3s;overflow-y:auto}
- .sidebar.open{right:0}
- .mobile-menu{display:block;background:transparent;color:var(--bright);border:1px solid var(--border);padding:6px 12px}
- main{padding:18px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .rank-grid{grid-template-columns:repeat(3,1fr)}
- .hero{padding:25px}
-}
-@media(max-width:450px){
- .grid{grid-template-columns:1fr 1fr}
- .rank-grid{grid-template-columns:repeat(2,1fr)}
- .hero{padding:20px}
- .item{align-items:flex-start}
+@media(max-width:600px){
+section{padding:60px 5%}
+.hero{min-height:570px;padding:55px 6%}
+.hero h1{font-size:40px}
+.hero-footer{font-size:8px}
+.stats{grid-template-columns:1fr 1fr}
+.stat:nth-child(2){border-left:0}
+.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.rank-grid{grid-template-columns:1fr 1fr}
+.law-list{grid-template-columns:1fr}
+.photo-grid{grid-template-columns:1fr 1fr}
+.photo:first-child{grid-column:span 2}
+.command{align-items:flex-start;flex-direction:column}
+.section-title{font-size:24px}
 }
 </style>
 </head>
-
 <body>
 
-<!-- LOGIN -->
-<div id="login">
- <div class="login-box">
-  <div class="login-logo">BME</div>
-  <div class="eyebrow">BARRY MIDDLE EAST ARMY</div>
-  <h2>نظام القيادة العسكري</h2>
-  <p>مرحباً بك في بوابة الجيش الرقمية<br>HONOR • DISCIPLINE • DUTY</p>
-  <input id="playerName" class="field" placeholder="اسمك داخل المدينة">
-  <input id="cityName" class="field" placeholder="اسم المدينة">
-  <div id="loginError" class="error"></div>
-  <button class="btn" onclick="enterSystem()">دخول النظام ←</button>
-  <p>CLASSIFIED ACCESS PORTAL</p>
- </div>
+<div id="loader">
+<div class="loader-mark"><span>⬡</span></div>
+<div style="font-size:12px;letter-spacing:3px;color:#c5dc9a">BME COMMAND SYSTEM</div>
+<div class="loader-line"></div>
+<small style="color:#71806b;font-size:9px">ESTABLISHING SECURE CONNECTION</small>
 </div>
 
+<div class="scan"></div>
+
 <header class="topbar">
- <div class="brand">
-  <div class="logo">B</div>
-  <div>
-   <strong>BARRY MIDDLE EAST</strong>
-   <small>ARMY COMMAND SYSTEM</small>
-  </div>
- </div>
- <div style="display:flex;align-items:center;gap:15px">
-  <span class="status"><i></i> SYSTEM ONLINE</span>
-  <button class="mobile-menu" onclick="toggleMenu()">☰</button>
- </div>
+<div class="brand">
+<div class="brand-icon">⬡</div>
+<div class="brand-name">BARRY MIDDLE EAST<small>ARMY COMMAND SYSTEM</small></div>
+</div>
+<div class="status"><i></i> SYSTEM ONLINE</div>
+<button class="menu-btn" onclick="toggleMenu()">☰ القائمة</button>
 </header>
 
-<div class="layout">
 <aside class="sidebar" id="sidebar">
- <div class="side-title">MAIN COMMAND</div>
- <button class="nav-btn active" onclick="showPage('home',this)"><span>⌂</span> مركز القيادة</button>
- <button class="nav-btn" onclick="showPage('laws',this)"><span>▤</span> القوانين العسكرية</button>
- <button class="nav-btn" onclick="showPage('ranks',this)"><span>♜</span> الرتب العسكرية</button>
- <button class="nav-btn" onclick="showPage('micro',this)"><span>⌘</span> الأوامر العسكرية</button>
- <button class="nav-btn" onclick="showPage('units',this)"><span>⬡</span> الأقسام والوحدات</button>
- <button class="nav-btn" onclick="showPage('news',this)"><span>◈</span> الإعلانات والأخبار</button>
- <button class="nav-btn" onclick="showPage('evaluation',this)"><span>★</span> تقييم الأفراد</button>
- <button class="nav-btn" onclick="showPage('archive',this)"><span>▣</span> الأرشيف</button>
- <div class="side-title" style="margin-top:20px">SYSTEM</div>
- <button class="nav-btn" onclick="showPage('profile',this)"><span>◉</span> ملف العضو</button>
- <div class="sidebar-bottom">
-  BME DIGITAL INFRASTRUCTURE<br>
-  VERSION 1.0.0<br>
-  AUTHORIZED PERSONNEL ONLY
- </div>
+<div class="side-label">COMMAND NAVIGATION / القائمة الرئيسية</div>
+<a class="nav-link active" href="#home"><span>⌂</span> الرئيسية</a>
+<a class="nav-link" href="#command"><span>♙</span> القيادة العسكرية</a>
+<a class="nav-link" href="#ranks"><span>✧</span> الرتب العسكرية</a>
+<a class="nav-link" href="#laws"><span>▤</span> قوانين الجيش</a>
+<a class="nav-link" href="#photos"><span>▧</span> المعرض العسكري</a>
+<a class="nav-link" href="#micro"><span>⌘</span> المايكروز</a>
+<div class="side-bottom">
+<div style="color:#c5dc9a">BME • MILITARY DIVISION</div>
+HONOR • DISCIPLINE • DUTY
+<br>OFFICIAL COMMAND PORTAL
+</div>
 </aside>
 
 <main>
 
-<!-- HOME -->
-<section class="section active" id="home">
- <div class="hero">
-  <div class="eyebrow">MILITARY COMMAND • EST. BME</div>
-  <h1>مركز القيادة الرئيسي</h1>
-  <p>بوابة Barry Middle East Army الرسمية لتنظيم المعلومات العسكرية، القوانين، الرتب، الأوامر والوحدات.</p>
-  <span class="hero-tag">HONOR • DISCIPLINE • DUTY</span>
- </div>
-
- <div class="grid">
-  <div class="card"><div class="stat-label">MILITARY RANKS</div><div class="stat-value">14</div><p>مستويات الرتب من 0 إلى 13</p></div>
-  <div class="card"><div class="stat-label">COMMAND CENTER</div><div class="stat-value">BME</div><p>نظام القيادة والإدارة</p></div>
-  <div class="card"><div class="stat-label">SYSTEM STATUS</div><div class="stat-value">ON</div><p>البوابة الرقمية تعمل</p></div>
- </div>
-
- <div class="section-head"><div><h2>أقسام النظام</h2><p>اختر القسم المطلوب للوصول إلى المعلومات</p></div></div>
- <div class="grid">
-  <div class="card"><div class="card-icon">▤</div><h3>القوانين</h3><p>القواعد العسكرية والانضباط.</p></div>
-  <div class="card"><div class="card-icon">♜</div><h3>الرتب</h3><p>هيكل الرتب والتسلسل الإداري.</p></div>
-  <div class="card"><div class="card-icon">⌘</div><h3>MICRO COMMANDS</h3><p>مكتبة الأوامر المعتمدة.</p></div>
- </div>
- <div class="panel">
-  <h3>▰ SYSTEM INFORMATION</h3>
-  <div class="item"><div><strong>حالة النظام</strong><small>الواجهة الرئيسية</small></div><span class="tag">ACTIVE</span></div>
-  <div class="item"><div><strong>الهوية العسكرية</strong><small>BARRY MIDDLE EAST ARMY</small></div><span class="tag">OFFICIAL</span></div>
- </div>
+<section class="hero" id="home">
+<div class="hero-bg"></div>
+<div class="hero-content">
+<div class="hero-tag">⬡ &nbsp; OFFICIAL MILITARY PORTAL</div>
+<h1>BARRY<br><em>MIDDLE EAST</em><br>ARMY</h1>
+<p>بوابة القيادة العسكرية الرسمية. مركز موحد للاطلاع على الرتب والأنظمة والقوانين والتعليمات التنظيمية الخاصة بفصيل الجيش.</p>
+<div class="hero-actions">
+<a href="#laws" class="btn btn-primary">استعراض القوانين ←</a>
+<a href="#ranks" class="btn btn-outline">التسلسل العسكري</a>
+</div>
+</div>
+<div class="hero-footer">
+<span>HONOR • DISCIPLINE • DUTY</span>
+<span>CLASSIFIED / BME</span>
+</div>
 </section>
 
-<!-- LAWS -->
-<section class="section" id="laws">
- <div class="section-head"><div><h2>القوانين العسكرية</h2><p>القواعد التنظيمية والانضباطية</p></div></div>
- <input class="search" placeholder="ابحث في القوانين..." oninput="filterItems(this,'lawList')">
- <div id="lawList">
-  <div class="item"><div><strong>احترام الرتب الأعلى</strong><small>يجب احترام الرؤساء والتعامل معهم بانضباط.</small></div><span class="tag">DISCIPLINE</span></div>
-  <div class="item"><div><strong>مخاطبة الرؤساء</strong><small>يجب مخاطبة الرؤساء بعبارة سيدي أو سيدتي.</small></div><span class="tag">PROTOCOL</span></div>
-  <div class="item"><div><strong>منع الفساد والرشوة</strong><small>يمنع استغلال المنصب أو قبول الرشاوى، وقد يؤدي ذلك إلى الفصل.</small></div><span class="tag">STRICT</span></div>
-  <div class="item"><div><strong>استخدام المعدات</strong><small>يمنع استخدام المعدات أو القوة دون الالتزام بالتعليمات والتحذيرات المعتمدة.</small></div><span class="tag">REGULATION</span></div>
-  <div class="item"><div><strong>احترام التسلسل القيادي</strong><small>يجب الالتزام بالتسلسل الإداري والأوامر المعتمدة.</small></div><span class="tag">COMMAND</span></div>
- </div>
- <div class="panel">
-  <h3>ملاحظة تنظيمية</h3>
-  <p style="color:var(--muted);font-size:12px">هذه نسخة أولية من القوانين التي زودتني بها. أضف بقية القوانين الرسمية قبل اعتماد الموقع.</p>
- </div>
+<section style="padding-top:0">
+<div class="stats reveal">
+<div class="stat"><strong>14</strong><small>رتبة عسكرية</small></div>
+<div class="stat"><strong>06</strong><small>مايكروز ميدانية</small></div>
+<div class="stat"><strong>04</strong><small>مبادئ أساسية</small></div>
+<div class="stat"><strong>01</strong><small>قيادة الفصيل</small></div>
+</div>
 </section>
 
-<!-- RANKS -->
-<section class="section" id="ranks">
- <div class="section-head"><div><h2>الهيكل العسكري</h2><p>Military Rank Structure — Levels 00–13</p></div></div>
- <div class="rank-grid" id="rankGrid"></div>
- <div class="panel"><h3>التسلسل القيادي</h3><p style="font-size:12px;color:var(--muted)">يتم ترتيب الأفراد وفق مستوياتهم العسكرية. أسماء الرتب واختصاصاتها التفصيلية تنتظر القائمة الرسمية.</p></div>
+<section id="command">
+<div class="section-head reveal">
+<div class="eyebrow">01 / COMMAND AUTHORITY</div>
+<h2 class="section-title">القيادة العسكرية</h2>
+<p class="section-desc">الجهة المسؤولة عن قيادة وتنظيم شؤون الفصيل.</p>
+</div>
+<div class="command reveal">
+<div><h3>قائد فصيل الجيش</h3><p>COMMANDER • MILITARY DIVISION</p></div>
+<div class="commander">OSMAN KBASHI</div>
+</div>
 </section>
 
-<!-- MICRO -->
-<section class="section" id="micro">
- <div class="section-head"><div><h2>MICRO COMMANDS</h2><p>مكتبة الأوامر والاختصارات العسكرية</p></div></div>
- <input class="search" placeholder="ابحث عن أمر..." oninput="filterItems(this,'microList')">
- <div id="microList">
-  <div class="item"><div><strong>مكتبة الأوامر</strong><small>سيتم إدراج الميكروز الرسمية هنا.</small></div><span class="tag">PENDING</span></div>
- </div>
- <div class="panel">
-  <h3>إضافة أمر جديد</h3>
-  <label>اسم الأمر</label><input class="field" id="microTitle" placeholder="اسم الأمر">
-  <label>الاختصار أو النص</label><textarea id="microText" rows="3" placeholder="اكتب الأمر هنا"></textarea>
-  <button class="btn" onclick="addItem('micro')">إضافة إلى المكتبة</button>
- </div>
+<section id="ranks">
+<div class="section-head reveal">
+<div class="eyebrow">02 / MILITARY HIERARCHY</div>
+<h2 class="section-title">الرتب العسكرية</h2>
+<p class="section-desc">التسلسل الإداري والعسكري المعتمد داخل الفصيل.</p>
+</div>
+<div class="rank-grid">
+<div class="rank reveal"><div class="rank-number">RANK 01</div><h3>مجند</h3><small>RECRUIT</small></div>
+<div class="rank reveal"><div class="rank-number">RANK 02</div><h3>عسكري</h3><small>SOLDIER</small></div>
+<div class="rank reveal"><div class="rank-number">RANK 03</div><h3>عريف</h3><small>CORPORAL</small></div>
+<div class="rank reveal"><div class="rank-number">RANK 04</div><h3>رقيب</h3><small>SERGEANT</small></div>
+<div class="rank reveal"><div class="rank-number">RANK 05</div><h3>رقيب أول</h3><small>FIRST SERGEANT</small></div>
+<div class="rank reveal"><div class="rank-number">RANK 06</div><h3>ملازم</h3><small>LIEUTENANT</small></div>
+<div class="rank reveal"><div class="rank-number">RANK 07</div><h3>نقيب</h3><small>CAPTAIN</small></div>
+<div class="rank reveal"><div class="rank-number">RANK 08</div><h3>رائد</h3><small>MAJOR</small></div>
+<div class="rank reveal"><div class="rank-number">RANK 09</div><h3>عقيد</h3><small>COLONEL</small></div>
+<div class="rank reveal"><div class="rank-number">RANK 10</div><h3>لواء</h3><small>MAJOR GENERAL</small></div>
+<div class="rank reveal"><div class="rank-number">RANK 11</div><h3>فريق</h3><small>LIEUTENANT GENERAL</small></div>
+<div class="rank reveal"><div class="rank-number">RANK 12</div><h3>عقيد عام</h3><small>GENERAL COLONEL</small></div>
+<div class="rank reveal"><div class="rank-number">RANK 13</div><h3>نائب فدرالي</h3><small>FEDERAL DEPUTY</small></div>
+<div class="rank reveal"><div class="rank-number">RANK 14</div><h3>لواء فدرالي</h3><small>FEDERAL GENERAL</small></div>
+</div>
 </section>
 
-<!-- UNITS -->
-<section class="section" id="units">
- <div class="section-head"><div><h2>الأقسام والوحدات</h2><p>Military Departments & Units</p></div></div>
- <div class="grid" id="unitList">
-  <div class="card"><div class="card-icon">⬡</div><h3>القيادة العامة</h3><p>الإدارة العليا والإشراف العسكري.</p></div>
-  <div class="card"><div class="card-icon">◈</div><h3>الأقسام العسكرية</h3><p>بانتظار أسماء الوحدات الرسمية.</p></div>
-  <div class="card"><div class="card-icon">▣</div><h3>الإدارة والتنظيم</h3><p>متابعة الهيكل الإداري.</p></div>
- </div>
- <div class="panel">
-  <h3>إضافة وحدة</h3>
-  <input class="field" id="unitTitle" placeholder="اسم الوحدة">
-  <textarea id="unitText" rows="2" placeholder="وصف واختصاص الوحدة"></textarea>
-  <button class="btn" onclick="addItem('unit')">إضافة الوحدة</button>
- </div>
+<section id="laws">
+<div class="section-head reveal">
+<div class="eyebrow">03 / MILITARY REGULATIONS</div>
+<h2 class="section-title">قوانين الجيش</h2>
+<p class="section-desc">المبادئ التنظيمية والانضباطية داخل الرولي بلاي.</p>
+</div>
+<div class="law-list">
+<div class="law reveal"><div class="law-num">01</div><div><h3>احترام القيادة</h3><p>الالتزام بالتعامل الرسمي مع الرتب الأعلى واحترام التسلسل القيادي.</p></div></div>
+<div class="law reveal"><div class="law-num">02</div><div><h3>الانضباط العسكري</h3><p>الالتزام بالتعليمات والأنظمة المعتمدة وعدم تعطيل عمل الفصيل.</p></div></div>
+<div class="law reveal"><div class="law-num">03</div><div><h3>الالتزام بالرول بلاي</h3><p>احترام سياق اللعب وعدم استخدام معلومات خارج الشخصية أو مخالفة قواعد السيرفر.</p></div></div>
+<div class="law reveal"><div class="law-num">04</div><div><h3>النزاهة العسكرية</h3><p>يُمنع استغلال الرتبة أو الصلاحيات لتحقيق مصالح شخصية أو قبول الرشاوى.</p></div></div>
+<div class="law reveal"><div class="law-num">05</div><div><h3>المعدات العسكرية</h3><p>الالتزام بالأنظمة المعتمدة بشأن المعدات والمركبات وعدم استخدامها خارج إطار المهام.</p></div></div>
+<div class="law reveal"><div class="law-num">06</div><div><h3>السلوك العسكري</h3><p>التحلي بالهدوء والاحترافية وتجنب الإساءة أو الاستفزاز داخل الفصيل.</p></div></div>
+<div class="law reveal"><div class="law-num">07</div><div><h3>التعليمات الميدانية</h3><p>اتباع تعليمات القيادة والتصرف وفق أنظمة السيرفر وسياق المهمة.</p></div></div>
+<div class="law reveal"><div class="law-num">08</div><div><h3>المساءلة</h3><p>تُرفع المخالفات إلى القيادة المختصة للنظر فيها وفق نظام العقوبات المعتمد.</p></div></div>
+</div>
+<p style="font-size:10px;color:#87917f;margin-top:17px">* هذه صياغة تنظيمية أولية قابلة للتعديل وفق القوانين الرسمية للفصيل.</p>
 </section>
 
-<!-- NEWS -->
-<section class="section" id="news">
- <div class="section-head"><div><h2>الأخبار والإعلانات</h2><p>Official Military Announcements</p></div></div>
- <div id="newsList"></div>
- <div class="panel">
-  <h3>نشر إعلان جديد</h3>
-  <input class="field" id="newsTitle" placeholder="عنوان الإعلان">
-  <textarea id="newsText" rows="3" placeholder="محتوى الإعلان"></textarea>
-  <button class="btn" onclick="addItem('news')">نشر الإعلان</button>
- </div>
+<section id="photos">
+<div class="section-head reveal">
+<div class="eyebrow">04 / FIELD ARCHIVE</div>
+<h2 class="section-title">المعرض العسكري</h2>
+<p class="section-desc">مشاهد فوتوغرافية تعكس الهوية العسكرية للفصيل.</p>
+</div>
+<div class="photo-grid">
+<div class="photo reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1519074069444-1ba4fff66d16?auto=format&fit=crop&w=1000&q=85" alt="مشهد عسكري"><span>FIELD OPERATIONS</span></div>
+<div class="photo reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=700&q=85" alt="صورة شخصية"><span>PERSONNEL</span></div>
+<div class="photo reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=700&q=85" alt="مشهد ميداني"><span>OPERATIONS</span></div>
+</div>
 </section>
 
-<!-- EVALUATION -->
-<section class="section" id="evaluation">
- <div class="section-head"><div><h2>تقييم الأفراد</h2><p>Personnel Evaluation System</p></div></div>
- <div class="panel">
-  <h3>إرسال تقييم</h3>
-  <label>اسم العضو الذي تريد تقييمه</label>
-  <input class="field" id="evalName" placeholder="اسم العضو">
-  <label>التقييم</label>
-  <select class="field" id="evalScore">
-   <option value="ممتاز">ممتاز</option>
-   <option value="جيد جداً">جيد جداً</option>
-   <option value="جيد">جيد</option>
-   <option value="يحتاج إلى تحسين">يحتاج إلى تحسين</option>
-  </select>
-  <label>تعليقك</label>
-  <textarea id="evalComment" rows="3" placeholder="اكتب تعليقاً مختصراً"></textarea>
-  <button class="btn" onclick="submitEvaluation()">إرسال التقييم</button>
-  <p style="font-size:10px;color:var(--muted);margin-top:12px">النسخة الحالية تحفظ البيانات على الجهاز فقط. منع التقييم المتكرر يحتاج إلى خادم وقاعدة بيانات.</p>
- </div>
- <div class="panel">
-  <h3>سجل التقييمات</h3>
-  <div id="evalList"></div>
- </div>
-</section>
+<section id="micro">
+<div class="section-head reveal">
+<div class="eyebrow">05 / COMMUNICATION PROTOCOL</div>
+<h2 class="section-title">المايكروز العسكرية</h2>
+<p class="section-desc">النصوص الرسمية الجاهزة للاستخدام داخل الرولي بلاي.</p>
+</div>
+<div class="micro-list">
 
-<!-- ARCHIVE -->
-<section class="section" id="archive">
- <div class="section-head"><div><h2>الأرشيف العسكري</h2><p>Military Digital Archive</p></div></div>
- <div class="grid">
-  <div class="card"><div class="card-icon">▤</div><h3>الوثائق</h3><p>أرشيف الوثائق العسكرية.</p></div>
-  <div class="card"><div class="card-icon">◈</div><h3>السجلات</h3><p>سجلات القرارات والإعلانات.</p></div>
-  <div class="card"><div class="card-icon">▣</div><h3>الملفات</h3><p>المعلومات التنظيمية المحفوظة.</p></div>
- </div>
- <div class="panel">
-  <h3>إضافة سجل أرشيفي</h3>
-  <input class="field" id="archiveTitle" placeholder="اسم الملف">
-  <textarea class="field" id="archiveText" rows="3" placeholder="محتوى السجل"></textarea>
-  <button class="btn" onclick="addItem('archive')">حفظ السجل</button>
-  <div id="archiveList"></div>
- </div>
-</section>
+<div class="micro reveal">
+<div class="micro-top"><h3>01 — التحية والتعريف</h3><button class="copy" onclick="copyMicro(1)">نسخ النص</button></div>
+<p id="micro1">/do مرحباً بك. معك (رتبتك) (اسمك) من قيادة فصيل الجيش. المنطقة محاطة بتأمين سيادي مشدد، أعلن عن هويتك فوراً.</p>
+</div>
 
-<!-- PROFILE -->
-<section class="section" id="profile">
- <div class="section-head"><div><h2>ملف العضو</h2><p>Personnel Profile</p></div></div>
- <div class="panel">
-  <div class="card-icon">◉</div>
-  <h3 id="profileName">غير مسجل</h3>
-  <p id="profileCity">المدينة: —</p>
-  <div class="item"><strong>حالة الدخول</strong><span class="tag">CONNECTED</span></div>
-  <button class="btn danger" onclick="logout()">تسجيل الخروج</button>
- </div>
+<div class="micro reveal">
+<div class="micro-top"><h3>02 — الاستفسار الميداني</h3><button class="copy" onclick="copyMicro(2)">نسخ النص</button></div>
+<p id="micro2">/do تم رصد تواجدك في محيط عسكري حساس. ما هو غرض قدومك وما هي طبيعة زيارتك لهذه النقطة؟</p>
+</div>
+
+<div class="micro reveal">
+<div class="micro-top"><h3>03 — انتهاء الاستفسار</h3><button class="copy" onclick="copyMicro(3)">نسخ النص</button></div>
+<p id="micro3">/do انتهت فترة الاستفسار الميداني. هل استكملت سبب تواجدك هنا؟ يُمنع منعاً باتاً التواجد العشوائي بالقرب من القاعدة.</p>
+</div>
+
+<div class="micro reveal">
+<div class="micro-top"><h3>04 — التحذير العسكري الأول</h3><button class="copy" onclick="copyMicro(4)">نسخ النص</button></div>
+<p id="micro4">/do █ تـحـذيــر عـسـكـري أول ◄█ أنت تتواجد داخل نطاق عسكري محظور. ابتعد فوراً عن محيط القاعدة العسكرية تجنباً للمساءلة.</p>
+</div>
+
+<div class="micro reveal">
+<div class="micro-top"><h3>05 — التحذير العسكري الثاني</h3><button class="copy" onclick="copyMicro(5)">نسخ النص</button></div>
+<p id="micro5">/do █ تـحـذيــر عـسـكـري ثـانٍ ◄█ تجاهلت التحذير الأول! لديك 3 ثوانٍ للمغادرة، وإلا ستُفعّل إجراءات التعامل الأمني المعتمدة داخل الرولي بلاي. ▓ بدء العد التنازلي الآن ▓</p>
+</div>
+
+<div class="micro reveal">
+<div class="micro-top"><h3>06 — التحذير النهائي</h3><button class="copy" onclick="copyMicro(6)">نسخ النص</button></div>
+<p id="micro6">/do █ تـحـذيــر نـهـائي (حـاسـم) ◄█ تم تسجيل مخالفتك للنطاق العسكري المحظور! لديك 5 ثوانٍ للمغادرة، وبعدها ستُتخذ الإجراءات الأمنية وفق قوانين السيرفر. ▓ بدء العد التنازلي الآن ▓</p>
+</div>
+
+</div>
 </section>
 
 <footer>
- BARRY MIDDLE EAST ARMY<br>
- DIGITAL COMMAND SYSTEM • 2026
+<strong>BARRY MIDDLE EAST ARMY</strong><br>
+HONOR • DISCIPLINE • DUTY<br>
+OFFICIAL MILITARY COMMAND PORTAL
+<br><br>© 2026 • ALL RIGHTS RESERVED
 </footer>
-</main>
-</div>
 
-<div id="toast" class="toast hidden"></div>
+</main>
 
 <script>
-const $=id=>document.getElementById(id);
+window.addEventListener('load',()=>{
+setTimeout(()=>{
+document.getElementById('loader').classList.add('hide');
+},900);
+});
 
-function enterSystem(){
- const name=$('playerName').value.trim();
- const city=$('cityName').value.trim();
- if(!name||!city){
-  $('loginError').textContent='يرجى إدخال الاسم والمدينة';
-  return;
- }
- localStorage.setItem('bme_user',name);
- localStorage.setItem('bme_city',city);
- $('login').classList.add('hidden');
- loadProfile();
+function toggleMenu(){
+document.getElementById('sidebar').classList.toggle('open');
 }
-function loadProfile(){
- const name=localStorage.getItem('bme_user');
- const city=localStorage.getItem('bme_city');
- if(name&&city){
-  $('login').classList.add('hidden');
-  $('profileName').textContent=name;
-  $('profileCity').textContent='المدينة: '+city;
- }
-}
-function logout(){
- localStorage.removeItem('bme_user');
- localStorage.removeItem('bme_city');
- location.reload();
-}
-function showPage(id,btn){
- document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
- $(id).classList.add('active');
- document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
- if(btn)btn.classList.add('active');
- $('sidebar').classList.remove('open');
- window.scrollTo({top:0,behavior:'smooth'});
-}
-function toggleMenu(){$('sidebar').classList.toggle('open')}
 
-function filterItems(input,id){
- const q=input.value.toLowerCase();
- document.querySelectorAll('#'+id+' .item').forEach(item=>{
-  item.style.display=item.innerText.toLowerCase().includes(q)?'flex':'none';
- });
+document.querySelectorAll('.nav-link').forEach(link=>{
+link.addEventListener('click',()=>{
+document.getElementById('sidebar').classList.remove('open');
+document.querySelectorAll('.nav-link').forEach(x=>x.classList.remove('active'));
+link.classList.add('active');
+});
+});
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('show');
+observer.unobserve(entry.target);
 }
+});
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+function copyMicro(id){
+const text=document.getElementById('micro'+id).innerText;
+if(navigator.clipboard && window.isSecureContext){
+navigator.clipboard.writeText(text).then(()=>notify('تم نسخ المايكرو'));
+}else{
+const area=document.createElement('textarea');
+area.value=text;
+document.body.appendChild(area);
+area.select();
+document.execCommand('copy');
+area.remove();
+notify('تم نسخ المايكرو');
+}
+}
+
 function notify(message){
- const t=$('toast');
- t.textContent=message;t.classList.remove('hidden');
- setTimeout(()=>t.classList.add('hidden'),2500);
-}
-function getData(key){
- try{return JSON.parse(localStorage.getItem(key)||'[]')}catch{return []}
-}
-function saveData(key,data){localStorage.setItem(key,JSON.stringify(data))}
-
-function addItem(type){
- let title,text,key,container;
- if(type==='micro'){
-  title=$('microTitle').value.trim();text=$('microText').value.trim();
-  key='bme_micro';container='microList';
- }else if(type==='unit'){
-  title=$('unitTitle').value.trim();text=$('unitText').value.trim();
-  key='bme_units';container='unitList';
- }else if(type==='news'){
-  title=$('newsTitle').value.trim();text=$('newsText').value.trim();
-  key='bme_news';container='newsList';
- }else{
-  title=$('archiveTitle').value.trim();text=$('archiveText').value.trim();
-  
-  key='bme_archive';container='archiveList';
- }
-
- if(!title||!text){
-  notify('يرجى ملء جميع الحقول');
-  return;
- }
-
- const data=getData(key);
-
- data.unshift({
-  title:title,
-  text:text,
-  date:new Date().toLocaleDateString('ar')
- });
-
- saveData(key,data);
- renderData(type);
-
- // تفريغ الحقول بعد الإضافة
- const fields={
-  micro:['microTitle','microText'],
-  unit:['unitTitle','unitText'],
-  news:['newsTitle','newsText'],
-  archive:['archiveTitle','archiveText']
- };
-
- fields[type].forEach(id=>{
-  $(id).value='';
- });
-
- notify('تمت الإضافة بنجاح');
+let old=document.getElementById('toast');
+if(old)old.remove();
+const toast=document.createElement('div');
+toast.id='toast';
+toast.textContent='✓  '+message;
+toast.style.cssText='position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#c5dc9a;color:#10160
+ ;padding:12px 25px;z-index:99999;font-size:12px;font-weight:900;box-shadow:0 5px 30px #0008;';
+document.body.appendChild(toast);
+setTimeout(()=>toast.remove(),2200);
 }
 
-function renderData(type){
- let key,container;
-
- if(type==='micro'){
-  key='bme_micro';
-  container='microList';
- }else if(type==='unit'){
-  key='bme_units';
-  container='unitList';
- }else if(type==='news'){
-  key='bme_news';
-  container='newsList';
- }else{
-  key='bme_archive';
-  container='archiveList';
- }
-
- const data=getData(key);
-
- if(type==='unit'){
-  $(container).innerHTML=data.map((item,index)=>`
-   <div class="card">
-    <div class="card-icon">⬡</div>
-    <h3>${escapeHTML(item.title)}</h3>
-    <p>${escapeHTML(item.text)}</p>
-    <button class="btn danger" style="margin-top:12px"
-     onclick="deleteItem('${key}',${index},'${type}')">
-     حذف الوحدة
-    </button>
-   </div>
-  `).join('') || '<p style="color:var(--muted)">لا توجد وحدات مضافة.</p>';
-  return;
- }
-
- $(container).innerHTML=data.map((item,index)=>`
-  <div class="item">
-   <div>
-    <strong>${escapeHTML(item.title)}</strong>
-    <small>${escapeHTML(item.text)} • ${escapeHTML(item.date)}</small>
-   </div>
-   <div style="display:flex;align-items:center;gap:8px">
-    <span class="tag">SAVED</span>
-    <button class="btn danger"
-     onclick="deleteItem('${key}',${index},'${type}')">
-     حذف
-    </button>
-   </div>
-  </div>
- `).join('') || `
-  <p style="color:var(--muted);font-size:12px">
-   لا توجد بيانات محفوظة حالياً.
-  </p>
- `;
+const sections=document.querySelectorAll('main section[id]');
+const navObserver=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+document.querySelectorAll('.nav-link').forEach(link=>{
+link.classList.toggle(
+'active',
+link.getAttribute('href')==='#'+entry.target.id
+);
 }
-
-function deleteItem(key,index,type){
- if(!confirm('هل أنت متأكد من حذف هذا العنصر؟'))return;
-
- const data=getData(key);
- data.splice(index,1);
- saveData(key,data);
- renderData(type);
- notify('تم الحذف');
+);
 }
+});
+},{rootMargin:'-30% 0px -60% 0px'});
 
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,char=>({
-  '&':'&amp;',
-  '<':'&lt;',
-  '>':'&gt;',
-  '"':'&quot;',
-  "'":'&#39;'
- }[char]));
-}
-
-function submitEvaluation(){
- const name=$('evalName').value.trim();
- const score=$('evalScore').value;
- const comment=$('evalComment').value.trim();
-
- if(!name||!comment){
-  notify('يرجى إكمال بيانات التقييم');
-  return;
- }
-
- const data=getData('bme_evaluations');
-
- data.unshift({
-  name:name,
-  score:score,
-  comment:comment,
-  date:new Date().toLocaleDateString('ar')
- });
-
- saveData('bme_evaluations',data);
- renderEvaluations();
-
- $('evalName').value='';
- $('evalComment').value='';
-
- notify('تم تسجيل التقييم');
-}
-
-function renderEvaluations(){
- const data=getData('bme_evaluations');
-
- $('evalList').innerHTML=data.map((item,index)=>`
-  <div class="item">
-   <div>
-    <strong>${escapeHTML(item.name)}</strong>
-    <small>
-     ${escapeHTML(item.comment)}
-     • ${escapeHTML(item.date)}
-    </small>
-   </div>
-   <div style="display:flex;align-items:center;gap:8px">
-    <span class="tag">${escapeHTML(item.score)}</span>
-    <button class="btn danger"
-     onclick="deleteEvaluation(${index})">
-     حذف
-    </button>
-   </div>
-  </div>
- `).join('') || `
-  <p style="color:var(--muted);font-size:12px">
-   لا توجد تقييمات مسجلة.
-  </p>
- `;
-}
-
-function deleteEvaluation(index){
- if(!confirm('هل تريد حذف هذا التقييم؟'))return;
-
- const data=getData('bme_evaluations');
- data.splice(index,1);
- saveData('bme_evaluations',data);
- renderEvaluations();
- notify('تم حذف التقييم');
-}
-
-function renderRanks(){
- const ranks=[
-  'متدرب',
-  'جندي',
-  'جندي أول',
-  'عريف',
-  'وكيل رقيب',
-  'رقيب',
-  'رقيب أول',
-  'رئيس رقباء',
-  'ملازم',
-  'ملازم أول',
-  'نقيب',
-  'رائد',
-  'مقدم',
-  'قائد'
- ];
-
- $('rankGrid').innerHTML=ranks.map((rank,index)=>`
-  <div class="rank">
-   <b>${String(index).padStart(2,'0')}</b>
-   <small>${rank}</small>
-  </div>
- `).join('');
-}
-
-function renderAll(){
- renderRanks();
-
- ['micro','unit','news','archive'].forEach(type=>{
-  renderData(type);
- });
-
- renderEvaluations();
-}
-
-// تشغيل النظام عند فتح الصفحة
-loadProfile();
-renderAll();
+sections.forEach(section=>navObserver.observe(section));
 </script>
 
 </body>
